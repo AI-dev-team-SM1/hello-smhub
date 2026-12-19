@@ -1,0 +1,11 @@
+#!/bin/sh
+# after an install and after an update
+
+. /usr/lib/smhub/service-helpers.sh
+
+# copies openrc to /etc/init.d/hello-smhub and starts it with the hub from now on
+pkg_openrc_install "hello-smhub" "hello-smhub"
+# runs again after an update if it ran before
+pkg_service_restart "hello-smhub"
+
+exit 0

@@ -1,0 +1,24 @@
+#!/sbin/openrc-run
+
+description="Hello SMHUB"
+
+supervisor="supervise-daemon"
+command="/usr/bin/python3"
+command_args="/opt/hello-smhub/server.py"
+command_user="smlight:smlight"
+pidfile="/var/run/hello-smhub.pid"
+output_log="/var/log/hello-smhub.log"
+error_log="/var/log/hello-smhub.log"
+
+export APP_PORT=8190
+export APP_DATA=/opt/hello-smhub/data
+
+depend() {
+	need localmount
+	after api-ready
+}
+
+start_pre() {
+	checkpath --directory --mode 0755 --owner smlight:smlight /opt/hello-smhub/data
+	checkpath --file --mode 0644 --owner smlight:smlight /var/log/hello-smhub.log
+}
