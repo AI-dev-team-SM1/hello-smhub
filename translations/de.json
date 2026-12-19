@@ -1,0 +1,4 @@
+{
+  "description": "Ein kleines Beispiel: eine Seite mit einem Titel, den Sie ändern können, und einem Zähler ihrer Besuche",
+  "config": { "title": { "label": "Titel", "data_description": "Die Überschrift auf der Seite der App" } }
+}
